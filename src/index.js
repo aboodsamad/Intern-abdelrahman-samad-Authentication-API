@@ -1,9 +1,7 @@
 import express, { Router } from "express";
-import "dotenv/config";
 import { router } from "./routes/users.routes.js";
-import {router as adminRouter} from "./routes/admin.routes.js"
-
-
+import { router as adminRouter } from "./routes/admin.routes.js";
+import { AppError } from "./utils/AppError.js";
 
 const app = express();
 app.use(express.json());
@@ -17,6 +15,9 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
+  if (err instanceof AppError) {
+    return res.status(err.statusCode).json({ error: err.message });
+  }
   res.status(err.statusCode || 500).json({ error: err.message });
 });
 

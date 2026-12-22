@@ -4,7 +4,7 @@ import { authenticate, checkEmail, checkPassword, checkUsername } from "../middl
 
 export const router = express.Router();
 
-router.post("/createuser", checkEmail,checkPassword,checkUsername, controller.createUser);
+router.post("/register", checkEmail,checkPassword,checkUsername, controller.createUser);
 
 
 router.post("/login",  checkEmail, checkPassword, controller.logIn);

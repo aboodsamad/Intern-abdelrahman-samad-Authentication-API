@@ -1,5 +1,3 @@
-import { password } from "pg/lib/defaults";
-
 /**
  * @type {import('node-pg-migrate').ColumnDefinitions | undefined}
  */
@@ -12,8 +10,8 @@ export const shorthands = undefined;
  */
 export const up = (pgm) => {
   pgm.createTable("users", {
-    id: "id",
-    username: {type:"text", notNull: true},
+    id: { type: "id", primaryKey: true },
+    username: { type: "text", notNull: true },
     email: { type: "text", notNull: true, unique: true },
     password: { type: "text", notNull: true },
     role: {
@@ -28,6 +26,11 @@ export const up = (pgm) => {
       default: pgm.func("now()"),
     },
   });
+
+  pgm.createTable("revoked_token", {
+    jti: { type: "text", primaryKey: true },
+    expire_at: { type: "timestamptz", notNull: true },
+  });
 };
 
 /**
@@ -37,4 +40,5 @@ export const up = (pgm) => {
  */
 export const down = (pgm) => {
   pgm.dropTable("users");
+  pgm.dropTable("revoked_token");
 };

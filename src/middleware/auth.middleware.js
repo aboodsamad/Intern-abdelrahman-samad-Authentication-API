@@ -1,5 +1,4 @@
 import { AppError } from "../utils/AppError.js";
-import validator from "validator";
 import jwt from "jsonwebtoken";
 
 export function checkUsername(req, res, next) {
@@ -18,10 +17,10 @@ export function checkEmail(req, res, next) {
   next();
 }
 
-// !validator.isStrongPassword(password, { minLength: 8 })
+
 export function checkPassword(req, res, next) {
   const password = req.body.password ?? "";
-  if (typeof password !== "string")
+  if (typeof password !== "string" || !password.trim() )
     throw new AppError("Please Enter a Strong password ", 400);
 
   next();
@@ -43,7 +42,7 @@ export const authenticate = (req, res, next) => {
 
 export function requireRole(role) {
   return (req, res, next) => {
-    if (req.user.role !== role) throw new AppError("Forbiden", 403);
+    if (req.user.role !== role) throw new AppError("Forbidden", 403);
     next();
   };
 }

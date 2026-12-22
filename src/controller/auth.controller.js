@@ -1,8 +1,8 @@
-import * as service from "../service/auth.repo.js";
+import * as service from "../service/auth.service.js";
 
 export async function createUser(req, res) {
-  const { username, email, password,role } = req.body;
-  const new_user = await service.createUser(username, email, password,role);
+  const { username, email, password } = req.body;
+  const new_user = await service.createUser(username, email, password);
   return res.status(201).json(new_user);
 }
 

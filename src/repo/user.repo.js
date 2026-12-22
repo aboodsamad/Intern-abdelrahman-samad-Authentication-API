@@ -7,10 +7,10 @@ export async function findByEmail(email) {
   return rows[0];
 }
 
-export async function createUser(username, email, hashPass,role) {
+export async function createUser(username, email, hashPass) {
   const { rows } = await pool.query(
-    `INSERT INTO users (username , email, password,role) VALUES ($1,$2,$3,$4) RETURNING (email, username,role)`,
-    [username, email, hashPass,role],
+    `INSERT INTO users (username , email, password) VALUES ($1,$2,$3) RETURNING id,email, username,role,created_at`,
+    [username, email, hashPass],
   );
   return rows;
 }
@@ -23,7 +23,9 @@ export async function findById(id) {
   return rows[0];
 }
 
-export async function listUsers(){
-  const {rows} = await  pool.query(`SELECT id, username, email, role, created_at  FROM users`);
+export async function listUsers() {
+  const { rows } = await pool.query(
+    `SELECT id, username, email, role, created_at  FROM users`,
+  );
   return rows;
 }
