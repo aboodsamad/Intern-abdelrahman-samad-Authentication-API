@@ -2,8 +2,6 @@ import express from "express";
 import * as controller from "../controller/auth.controller.js";
 import {
   authenticate,
-  checkEmail,
-  checkPassword,
   requireRole,
 } from "../middleware/auth.middleware.js";
 

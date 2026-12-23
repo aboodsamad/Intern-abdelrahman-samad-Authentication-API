@@ -1,5 +1,7 @@
+import { isRevoked } from "../repo/token.repo.js";
 import { AppError } from "../utils/AppError.js";
 import jwt from "jsonwebtoken";
+import validator from "validator";
 
 export function checkUsername(req, res, next) {
   const username = req.body.username ?? "";
@@ -17,26 +19,41 @@ export function checkEmail(req, res, next) {
   next();
 }
 
-
-export function checkPassword(req, res, next) {
+export function checkPasswordLogIn(req, res, next) {
   const password = req.body.password ?? "";
-  if (typeof password !== "string" || !password.trim() )
-    throw new AppError("Please Enter a Strong password ", 400);
+  if (typeof password !== "string" || !password.trim())
+    throw new AppError("Email or password are Invalid ", 400);
 
   next();
 }
 
-export const authenticate = (req, res, next) => {
+export function checkPasswordSignUp(req, res, next) {
+  const password = req.body.password ?? "";
+  if (
+    typeof password !== "string" ||
+    !password.trim() ||
+    !validator.isStrongPassword(password, { minLength: 8 })
+  )
+    throw new AppError("Please Enter a Strong password ", 400);
+
+  next();
+}
+export const authenticate = async (req, res, next) => {
   const header = req.headers.authorization;
   if (!header || !header.startsWith("Bearer "))
     throw new AppError("No Token Provided", 401);
 
-  const token = header.split(" ");
+  const [, token] = header.split(" ");
+  let playload;
   try {
-    req.user = jwt.verify(token[1], process.env.JWT_SECRET);
+    playload = jwt.verify(token, process.env.JWT_SECRET);
   } catch {
     throw new AppError("Invalid or expired Token", 401);
   }
+
+  const isrevoked = await isRevoked(playload.jti);
+  if (isrevoked) throw new AppError("Token has been revoked", 401);
+  req.user = playload;
   next();
 };
 

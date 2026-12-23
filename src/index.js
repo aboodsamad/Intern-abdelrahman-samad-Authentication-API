@@ -18,6 +18,7 @@ app.use((err, req, res, next) => {
   if (err instanceof AppError) {
     return res.status(err.statusCode).json({ error: err.message });
   }
+  console.log(err);
   res.status(err.statusCode || 500).json({ error: err.message });
 });
 
