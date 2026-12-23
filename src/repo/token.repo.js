@@ -1,4 +1,4 @@
-import { pool } from "./auth.repo.js";
+import { pool } from "./pg.repo.js";
 
 export async function revokeToken(jti, expireAt) {
   await pool.query(

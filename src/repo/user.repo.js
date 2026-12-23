@@ -1,4 +1,4 @@
-import { pool } from "./auth.repo.js";
+import { pool } from "./pg.repo.js";
 
 export async function findByEmail(email) {
   const { rows } = await pool.query(`SELECT * FROM users WHERE email = $1`, [
@@ -29,5 +29,3 @@ export async function listUsers() {
   );
   return rows;
 }
-
-

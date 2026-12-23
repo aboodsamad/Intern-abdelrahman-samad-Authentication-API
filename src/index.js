@@ -1,4 +1,4 @@
-import express, { Router } from "express";
+import express from "express";
 import { router } from "./routes/users.routes.js";
 import { router as adminRouter } from "./routes/admin.routes.js";
 import { AppError } from "./utils/AppError.js";
