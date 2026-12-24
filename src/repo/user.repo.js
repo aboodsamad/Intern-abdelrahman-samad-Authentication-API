@@ -12,7 +12,7 @@ export async function createUser(username, email, hashPass) {
     `INSERT INTO users (username , email, password) VALUES ($1,$2,$3) RETURNING id,email, username,role,created_at`,
     [username, email, hashPass],
   );
-  return rows;
+  return rows[0];
 }
 
 export async function findById(id) {

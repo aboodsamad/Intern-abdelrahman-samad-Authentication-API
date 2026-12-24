@@ -1,5 +1,6 @@
+import "dotenv/config";
 import express from "express";
-import { router } from "./routes/users.routes.js";
+import { router } from "./routes/auth.routes.js";
 import { router as adminRouter } from "./routes/admin.routes.js";
 import { AppError } from "./utils/AppError.js";
 
@@ -19,7 +20,7 @@ app.use((err, req, res, next) => {
     return res.status(err.statusCode).json({ error: err.message });
   }
   console.log(err);
-  res.status(err.statusCode || 500).json({ error: err.message });
+  res.status(err.statusCode || 500).json({ error: "Internal server error " });
 });
 
 app.listen(PORT, () => console.log(`Running on http://localhost:${PORT}`));

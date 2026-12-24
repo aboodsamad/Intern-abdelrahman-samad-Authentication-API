@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 import validator from "validator";
 
 export function checkUsername(req, res, next) {
-  const username = req.body.username ?? "";
+  const username = req.body?.username ?? "";
   if (typeof username !== "string" || !username.trim()) {
     throw new AppError("you should enter a valid username", 400);
   }
@@ -12,7 +12,7 @@ export function checkUsername(req, res, next) {
 }
 
 export function checkEmail(req, res, next) {
-  const email = req.body.email ?? "";
+  const email = req.body?.email ?? "";
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email))
     throw new AppError("Please Enter a valid email", 400);
@@ -20,7 +20,7 @@ export function checkEmail(req, res, next) {
 }
 
 export function checkPasswordLogIn(req, res, next) {
-  const password = req.body.password ?? "";
+  const password = req.body?.password ?? "";
   if (typeof password !== "string" || !password.trim())
     throw new AppError("Email or password are Invalid ", 400);
 
@@ -28,7 +28,7 @@ export function checkPasswordLogIn(req, res, next) {
 }
 
 export function checkPasswordSignUp(req, res, next) {
-  const password = req.body.password ?? "";
+  const password = req.body?.password ?? "";
   if (
     typeof password !== "string" ||
     !password.trim() ||
@@ -39,7 +39,7 @@ export function checkPasswordSignUp(req, res, next) {
   next();
 }
 export const authenticate = async (req, res, next) => {
-  const header = req.headers.authorization;
+  const header = req.headers?.authorization ?? "";
   if (!header || !header.startsWith("Bearer "))
     throw new AppError("No Token Provided", 401);
 
@@ -51,8 +51,8 @@ export const authenticate = async (req, res, next) => {
     throw new AppError("Invalid or expired Token", 401);
   }
 
-  const isrevoked = await isRevoked(playload.jti);
-  if (isrevoked) throw new AppError("Token has been revoked", 401);
+  const is_revoked = await isRevoked(playload.jti);
+  if (is_revoked) throw new AppError("Token has been revoked", 401);
   req.user = playload;
   next();
 };

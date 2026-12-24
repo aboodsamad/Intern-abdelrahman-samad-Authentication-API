@@ -7,7 +7,6 @@ import * as tokenRepo from "../repo/token.repo.js";
 
 export async function createUser(username, email, password) {
   const exist = await userRepo.findByEmail(email);
-  console.log(!exist);
   if (exist) throw new AppError(`this email is already exist`, 409);
   const hashPass = await bcrypt.hash(password, 10);
   const new_account = await userRepo.createUser(username, email, hashPass);
@@ -38,7 +37,7 @@ export async function getMe(id) {
 
 export async function listUsers() {
   const users = await userRepo.listUsers();
-  if (users.length == 0) throw new AppError("there is no users ", 400);
+  if (users.length == 0) throw new AppError("there is no users ", 200);
   return users;
 }
 

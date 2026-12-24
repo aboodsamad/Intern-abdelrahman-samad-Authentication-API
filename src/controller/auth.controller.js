@@ -25,9 +25,8 @@ export async function listUsers(req, res) {
 
 export async function logOut(req, res) {
   const { jti, exp } = req.user;
-  console.log(jti, exp);
   await service.logOut(jti, exp);
   return res
     .status(200)
-    .json({ message: "you have been logged out succefully" });
+    .json({ message: "you have been logged out successfully" });
 }
